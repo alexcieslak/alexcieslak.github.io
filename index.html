@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Alex Cieslak</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/dm-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+  <!-- Poster artwork. Each group scales independently of the lettering. -->
+  <div class="poster" aria-hidden="true">
+    <svg class="chart" viewBox="-200 -200 400 400" fill="none">
+      <circle r="114" fill="var(--orange)"/>
+      <g stroke="currentColor" stroke-width="1">
+        <circle r="155" opacity=".44"/>
+        <circle r="163" stroke-width="6" stroke-dasharray="1 6.112" opacity=".5"
+                pathLength="1024" class="dial"/>
+        <path d="M-160 0H-149 M149 0H160 M0-160V-149 M0 149V160"/>
+      </g>
+      <g transform="rotate(-21)">
+        <path stroke="currentColor" stroke-width="1.2" d="M-2200 51H2200"/>
+        <path stroke="var(--paper)" stroke-width="1.5" d="M-102 51H102"/>
+        <path stroke="currentColor" stroke-width="1" opacity=".6" d="M-2200 59H-140 M141 59H245 M355 59H2200"/>
+        <circle cx="146.4" cy="51" r="5" fill="currentColor"/>
+        <circle cx="-146.4" cy="51" r="5" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+        <path transform="translate(300 51) rotate(21)" fill="currentColor"
+              d="M0 -26 4 -4 23 0 4 4 0 26 -4 4 -23 0 -4 -4Z"/>
+      </g>
+    </svg>
+
+    <div class="sweep">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path fill="var(--orange)" d="M-20 619 Q390 813 766 767 C1176 717 1346 384 1470 -125 V930H-20Z"/>
+        <path fill="var(--gold)" d="M-20 650 Q390 848 781 795 C1202 738 1382 396 1505 -105 V930H-20Z"/>
+        <path fill="var(--paper)" d="M-20 681 Q390 881 798 824 C1234 763 1420 408 1540 -85 V930H-20Z"/>
+        <path fill="var(--teal)" d="M-20 689 Q390 890 803 833 C1246 772 1432 412 1550 -77 V930H-20Z"/>
+        <path fill="var(--blue)" d="M-20 750 Q390 960 833 884 C1300 804 1490 433 1610 -35 V930H-20Z"/>
+        <path fill="var(--navy)" d="M-20 846 Q390 1065 880 968 C1390 867 1590 470 1715 45 V1000H-20Z"/>
+
+        <g fill="none" stroke="#fff7df" opacity=".68" stroke-width=".85">
+          <path d="M915 994 C1425 893 1625 496 1750 71"/>
+          <path d="M922 999 C1432 898 1632 501 1757 76"/>
+          <path d="M929 1004 C1439 903 1639 506 1764 81"/>
+        </g>
+        <g fill="none" stroke="currentColor">
+          <path d="M-20 586 Q390 780 749 736 C1138 688 1308 375 1438 -153"/>
+          <path d="M-20 575 Q390 769 744 726 C1126 679 1295 372 1428 -162" stroke-dasharray="4 6"/>
+        </g>
+        <path fill="currentColor" transform="translate(1072.66 600.66) rotate(-40)"
+              d="M32 0 -20 -15 -10 0 -20 15Z" stroke="var(--paper)" stroke-width="4" paint-order="stroke"/>
+      </svg>
+    </div>
+  </div>
+
+  <main>
+    <h1>Alex Cieslak</h1>
+    <div class="actions">
+      <!-- Duplicate an entire link, then change its URL, accessible label and SVG. -->
+      <a class="action" href="mailto:alex@cieslak.ca" aria-label="Email Alex Cieslak">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2.5" y="6" width="27" height="20" rx="3"/>
+          <path d="m4 8 10.5 8.2a2.5 2.5 0 0 0 3 0L28 8"/>
+        </svg>
+      </a>
+      <button class="action" type="button" aria-label="About me"
+              aria-haspopup="dialog" aria-controls="about" id="open-about">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="10" r="6"/>
+          <path d="M4.5 28C5 22 9.5 19.5 16 19.5S27 22 27.5 28Z"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <dialog id="about" aria-labelledby="about-heading">
+    <header>
+      <h2 id="about-heading">About Me</h2>
+      <button type="button" class="action close" aria-label="Close About Me" autofocus>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="m7 7 18 18M25 7 7 25"/>
+        </svg>
+      </button>
+    </header>
+    <!-- Replace these sample paragraphs with your biography. -->
+    <div class="bio" tabindex="0" role="region" aria-labelledby="about-heading">
+      <p>Hi, I’m Alex. I’m fascinated by the decisions behind the things we build, from the shape of an aircraft wing to the wording of a law.</p>
+      <p>My reading tends to wander between philosophy, literature and military history. A good book usually leaves me with a question and three more books to read.</p>
+    </div>
+  </dialog>
+</body>
+</html>

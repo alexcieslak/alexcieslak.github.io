@@ -1,0 +1,273 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/dm-sans.woff') format('woff');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f7f2e5;
+  --ink: #102541;
+  --navy: #10294a;
+  --blue: #1755b5;
+  --teal: #209898;
+  --orange: #f15629;
+  --gold: #ffb72e;
+  --accent: #c33c17;
+  --type: 'DM Sans', Arial, sans-serif;
+  --headline: min(10.8vw, 20vh);
+  --button: clamp(3.5rem, 5vw, 5.25rem);
+  --gap: clamp(1rem, 1.6vw, 2rem);
+  --ease: cubic-bezier(.22, .7, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c1a31;
+    --ink: #fff6e1;
+    --navy: #122e57;
+    --blue: #235ed0;
+    --teal: #249e9f;
+    --orange: #fa6435;
+    --accent: #ffb72e;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--type);
+}
+
+/* Keep the artwork independent from the flow of the page. */
+.poster, .poster::after {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.poster::after {
+  content: "";
+  background: url('./assets/grain.svg') repeat;
+  opacity: .14;
+  mix-blend-mode: multiply;
+}
+.chart {
+  width: min(32vw, 37vh);
+  position: absolute;
+  left: 17%;
+  top: 19%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.sweep {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.sweep svg { width: 100%; height: 100%; }
+
+/* Keep the two waypoints round even when the flight path stretches. */
+.sweep::before, .sweep::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+}
+.sweep::before {
+  left: 27.53%;
+  top: 80.455%;
+  width: clamp(10px, 1.1vw, 24px);
+  border: max(1px, .12vw) solid;
+  background: radial-gradient(currentColor 28%, var(--paper) 32%);
+}
+.sweep::after {
+  left: 63.177%;
+  top: 77.415%;
+  width: clamp(5px, .6vw, 14px);
+}
+
+/* The name and actions are centred as a single group. */
+main {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.5rem, 3.3vh, 4rem);
+  padding: 1rem;
+}
+h1, h2 {
+  margin: 0;
+  font-weight: 690;
+  letter-spacing: -.014em;
+  line-height: 1;
+}
+h1 {
+  font-size: var(--headline);
+  padding-right: .014em;
+  animation: arrival .7s var(--ease);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  max-width: 100%;
+}
+.action {
+  display: grid;
+  place-items: center;
+  width: var(--button);
+  height: var(--button);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid;
+  transition: transform .25s var(--ease), background-color .25s, color .25s, border-color .25s;
+}
+.action svg {
+  width: 48%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (hover: hover) {
+  .action:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+    transform: translateY(-4px);
+  }
+}
+.action:active { transform: scale(.94); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+
+/* Reframe the poster on portrait and short landscape screens. */
+@media (max-aspect-ratio: 1/1) {
+  :root { --headline: 15.6vw; }
+  .chart {
+    width: min(63vw, 37vh);
+    width: min(63vw, 37dvh);
+    top: 20%;
+    left: 31%;
+  }
+  .sweep {
+    width: 134%;
+    left: -16%;
+    height: 80%;
+    bottom: 0;
+  }
+  main { gap: 1.75rem; }
+}
+@media (max-width: 600px) {
+  /* Make room for more links without shrinking the tap targets below 44px. */
+  .actions:has(> :nth-child(4)) {
+    --button: clamp(44px, 12vw, 3.5rem);
+    --gap: clamp(.5rem, 3vw, 1rem);
+  }
+}
+@media (max-height: 600px) {
+  .chart { width: 31vh; top: 16%; }
+  main { gap: 1.125rem; }
+}
+@media (max-height: 440px) {
+  :root { --button: 3rem; }
+  .chart { width: 29vh; top: 14%; }
+  main { gap: .875rem; }
+}
+
+/* About Me. Only the biography scrolls, keeping the close button in reach. */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  --inset: clamp(1.5rem, 5vw, 3rem);
+  width: min(35rem, 100% - 2rem);
+  max-width: none;
+  max-height: 85vh;
+  max-height: 85dvh;
+  border: 0;
+  border-radius: 1rem;
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 24px 80px #020e2140;
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: reveal .32s var(--ease);
+}
+dialog::before {
+  content: "";
+  height: .65rem;
+  flex-shrink: 0;
+  background: linear-gradient(110deg, var(--orange) 28%, var(--gold) 28% 44%,
+              var(--teal) 44% 65%, var(--blue) 65% 84%, var(--navy) 84%);
+}
+dialog::backdrop {
+  background: rgb(4 14 32 / .56);
+  backdrop-filter: blur(5px);
+  animation: fade .25s ease;
+}
+dialog.closing { animation: dismiss .18s ease-in both; }
+dialog.closing::backdrop { animation: dismiss-backdrop .18s ease-in both; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: min(5vh, var(--inset)) var(--inset) 1.25rem;
+}
+h2 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.025em; }
+.close { --button: 2.75rem; flex: none; border-width: 1.5px; }
+.bio {
+  padding: .25rem var(--inset) min(6vh, var(--inset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(1rem, 2vw, 1.16rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  outline-offset: -5px;
+}
+.bio p { margin: 0; }
+.bio p + p { margin-top: 1em; }
+
+/* A brief entrance leaves the poster still while the visitor reads. */
+.dial { animation: align-dial 1.6s var(--ease); }
+@keyframes align-dial {
+  from { transform: rotate(-12deg); }
+}
+@keyframes arrival {
+  from { opacity: 0; transform: translateY(.09em); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dismiss-backdrop {
+  to { opacity: 0; }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(1rem) scale(.98); }
+}
+@keyframes dismiss {
+  to { opacity: 0; transform: translateY(.5rem) scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::backdrop { animation: none !important; transition: none !important; }
+  .action:is(:hover, :active) { transform: none; }
+}
